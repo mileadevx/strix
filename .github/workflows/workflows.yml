@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   actionlint:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     env:
       ACTIONLINT_VERSION: 1.7.12
@@ -39,7 +39,7 @@ jobs:
           "$RUNNER_TEMP/actionlint/actionlint" -color
 
   zizmor:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
