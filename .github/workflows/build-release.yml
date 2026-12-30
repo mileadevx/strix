@@ -21,7 +21,7 @@ jobs:
           - os: macos-15-intel
             target: macos-x86_64
             wheel-platform: macosx_11_0_x86_64
-          - os: self-hosted
+          - os: ubuntu-22.04
             target: linux-x86_64
             wheel-platform: manylinux_2_17_x86_64
           - os: ubuntu-22.04-arm
@@ -31,7 +31,7 @@ jobs:
             target: windows-x86_64
             wheel-platform: win_amd64
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
     timeout-minutes: 45
 
     steps:
@@ -110,7 +110,7 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/')
     needs: build
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: write
