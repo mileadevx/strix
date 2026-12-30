@@ -31,7 +31,7 @@ jobs:
             target: windows-x86_64
             wheel-platform: win_amd64
 
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER_ARM_2204 || matrix.os }}
     timeout-minutes: 45
 
     steps:
